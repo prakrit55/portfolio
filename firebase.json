@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "k8s-staging-252732-fa411",
     "public": "out",
     "ignore": [
       "firebase.json",
