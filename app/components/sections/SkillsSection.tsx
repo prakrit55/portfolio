@@ -1,43 +1,54 @@
 import React from "react";
-import Image from "next/image";
 import Card from "../Card";
 import { Timeline, TimelineItem } from "../Timeline";
-import { Wallpaper, Server, TabletSmartphone, Database } from "lucide-react";
+import { Server, Wallpaper, Database, Shield, GraduationCap, Award, Terminal, Cloud } from "lucide-react";
 
 const SkillsSection: React.FC = () => {
   return (
-    <div>
+    <div className="animate-fade-in-up">
       <div className=" text-center p-3">
         <h2 className="text-2xl font-permanent">Skills and Education</h2>
       </div>
 
       <hr className="h-px m-6 bg-neutral-quaternary" />
 
-      <div className="skills-shit p-4 m-4 border-2 rounded-2xl border-stone-300">
-        <h2 className="pb-4 text-2xl font-permanent">My Skills</h2>
+      <div className="skills-shit p-4 m-4 border border-indigo-200/60 bg-indigo-50/30 rounded-2xl shadow-sm">
+        <h2 className="pb-4 text-2xl font-permanent text-indigo-800">My Skills</h2>
         <div className="lg:grid lg:grid-cols-2">
           <Card
-            title="Frontend Development"
-            icon={<Wallpaper size={24} strokeWidth={1.75} color="#ffffff" />}
-            elements={["React", "JavaScript", "TypeScript", "Next.js", "Tailwind CSS", "Vue.js", "Redux"]}
+            title="Programming"
+            icon={<Terminal size={24} strokeWidth={1.75} color="#ffffff" />}
+            elements={["Golang", "Python", "Bash/Shell scripting", "JavaScript", "TypeScript"]}
+            iconColor="bg-indigo-500"
+          />
+          <Card
+            title="Cloud Platforms"
+            icon={<Cloud size={24} strokeWidth={1.75} color="#ffffff" />}
+            elements={["AWS", "GCP"]}
             iconColor="bg-blue-400"
           />
           <Card
-            title="Backend Development"
+            title="Containers & Orchestration"
             icon={<Server size={24} strokeWidth={1.75} color="#ffffff" />}
-            elements={["Node.js", "Express.js", "Python", "PostgreSQL", "MongoDB", "Rest API" ]}
+            elements={["Kubernetes", "Docker", "GKE", "EKS", "ECS", "Rancher"]}
+            iconColor="bg-teal-500"
+          />
+          <Card
+            title="CI/CD & GitOps"
+            icon={<Wallpaper size={24} strokeWidth={1.75} color="#ffffff" />}
+            elements={["GitHub Actions", "GitLab CI", "Bitbucket Pipelines", "AWS CodePipeline", "ArgoCD", "Helm", "Kustomize"]}
             iconColor="bg-emerald-500"
           />
           <Card
-            title="Mobile Development"
-            icon={<TabletSmartphone size={24} strokeWidth={1.75} color="#ffffff" />}
-            elements={["React native", "Expo", "Flutter"]}
+            title="Infrastructure as Code & Security"
+            icon={<Shield size={24} strokeWidth={1.75} color="#ffffff" />}
+            elements={["Terraform", "AWS CDK", "Packer", "Trivy", "Snyk", "SonarQube", "OWASP ZAP"]}
             iconColor="bg-pink-500"
           />
           <Card
-            title="Devops Enginering"
+            title="Observability & Databases"
             icon={<Database size={24} strokeWidth={1.75} color="#ffffff" />}
-            elements={["Linux", "Shell scripting", "Python Scripting", "AWS", "Docker", "Terraform", "Ansible"]}
+            elements={["Prometheus", "Grafana", "CloudWatch", "FluentD", "PostgreSQL", "DynamoDB", "Cloud SQL", "Qdrant DB"]}
             iconColor="bg-amber-500"
           />
         </div>
@@ -45,48 +56,30 @@ const SkillsSection: React.FC = () => {
 
       <hr className="h-px m-10 bg-neutral-quaternary" />
 
-      <div className="Education-shit p-4 m-4 border-2 rounded-2xl border-stone-300">
-        <h2 className="pb-4 text-2xl font-permanent">My Education</h2>
+      <div className="Education-shit p-4 m-4 border border-purple-200/60 bg-purple-50/30 rounded-2xl shadow-sm">
+        <h2 className="pb-4 text-2xl font-permanent text-purple-800">My Education & Certifications</h2>
         <Timeline>
-          <TimelineItem date="Oct 2026 - Dec 2026">
+          <TimelineItem date="July 2021 - July 2025">
             <Card
-              title="Designer and Developer of Web and Mobile applications"
-              icon={<Image src="/corp/lacapsule.png" width={100} height={100} alt="logo LaCapsule" />}
-              iconTitle="LaCapsule"
-              text="Bachelor - EQF level 6"
-              elements={["Backend Developpement", "Frontend Developpement", "Mobile Developement"]}
-              iconColor="bg-white"
+              title="Bachelor of Technology in Computer Science and Engineering"
+              icon={<GraduationCap size={24} color="#ffffff" />}
+              iconTitle="MAKAUT (Maulana Abul Kalam Azad University of Technology)"
+              text="West Bengal, India"
+              elements={["Software Engineering", "Cloud Computing", "Computer Networks", "Database Systems"]}
+              iconColor="bg-purple-500"
             />
           </TimelineItem>
-          <TimelineItem date="Sept 2016 - June 2017">
+          <TimelineItem date="Certifications">
             <Card
-              title="Devops and Cloud Engineer"
-              icon={<Image src="/corp/ynov.png" width={100} height={100} alt="logo Ynov" />}
-              iconTitle="Campus Ynov"
-              text="Master - EQF level 7"
-              elements={["Cloud administration", "CI/CD automation", "Devops Methodology"]}
-              iconColor="bg-white"
-            />
-          </TimelineItem>
-          <TimelineItem date="Sept 2014 - June 2016">
-            <Card
-              title="Network and Datacenter Administrator"
-              icon={<Image src="/corp/cesi.png" width={100} height={100} alt="logo Cesi" />}
-              iconTitle="Cesi"
-              text="Bachelor - EQF level 6"
-              elements={["Datacenter administration", "network administration", "Infrastructure maintenance"]}
-              iconColor="bg-white"
-            />
-          </TimelineItem>
-          <TimelineItem date="Sept 2012 - June 2014">
-            <Card
-              title="Management and maintenance of IT equipment"
-              icon={<Image src="/corp/cesi.png" width={100} height={100} alt="logo Cesi" />}
-              iconTitle="Cesi"
-              text="License - EQF level 5"
-              elements={["IT Support", "Employee Formation", "Employee assitance"]}
-              iconColor="bg-white"
-            />
+              title="Professional Certifications"
+              icon={<Award size={24} color="#ffffff" />}
+              iconTitle="Verified Badges"
+              iconColor="bg-orange-500">
+              <ul className="list-disc list-inside pl-2 space-y-1 text-stone-600 font-bold">
+                <li>Microsoft Certified: Azure Administrator Associate</li>
+                <li>Fundamentals for Kyverno</li>
+              </ul>
+            </Card>
           </TimelineItem>
         </Timeline>
       </div>

@@ -9,7 +9,7 @@ interface TabProps {
 const Tab: React.FC<TabProps> = ({ bgColor, text, onClick }) => {
   // All the repeated styling classes are stored here in one place.
   const commonTabClasses = `
-    flex justify-center h-full rounded-t-md py-[1.2vw] text-[3vw] md:py-2 md:text-2xl font-medium text-stone-800 shadow-lg
+    flex justify-center h-full rounded-t-md py-1.5 text-sm sm:text-base md:py-2 md:text-2xl font-medium shadow-lg
     transition duration-300 ease-in-out hover:-translate-y-1 active:translate-y-1
     [@media(max-height:450px)]:text-base [@media(max-height:450px)]:py-[1vh]
   `;

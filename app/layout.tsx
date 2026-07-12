@@ -26,8 +26,8 @@ const kalam = Kalam({
 
 
 export const metadata: Metadata = {
-  title: "Barth's Portfolio",
-  description: "Find here all everything about Barthélémy POUSSET's professional life and projects",
+  title: "Prakriti Mandal - DevOps Portfolio",
+  description: "Find here everything about Prakriti Mandal's professional life, experience, and projects.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -13,6 +13,15 @@ import TiltScreenModal from "./components/TiltScreenModal";
 
 import { useState, useEffect, useRef } from "react";
 
+const CERTIFICATES = [
+  {
+    src: "/azure_administrator_badge.png",
+    alt: "Microsoft Certified: Azure Administrator Associate",
+  },
+  // Add future certifications here:
+  // { src: "/new_certification.png", alt: "New Certification Name" }
+];
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [animationClass, setAnimationClass] = useState("");
@@ -82,7 +91,7 @@ export default function Home() {
 
   return (
     // The screen is the positioning context for our centered div.
-    <div className="relative h-screen bg-sky-50 dark:bg-stone-600">
+    <div className="relative h-screen bg-gradient-to-br from-indigo-50 via-slate-100 to-rose-50">
       <TiltScreenModal />
       <div
         ref={folderContainerRef}
@@ -90,15 +99,15 @@ export default function Home() {
         {/* Tabs over the folder */}
         <nav className="absolute w-2/3 h-1/6 right-0 z-20 -translate-y-2/3 lg:-translate-y-1/2">
           <ul className="flex w-full h-full gap-x-1">
-            <Tab bgColor="bg-emerald-500" text="About" onClick={() => handleTabClick("About")} />
-            <Tab bgColor="bg-blue-400" text="Skills" onClick={() => handleTabClick("Skills")} />
-            <Tab bgColor="bg-red-400" text="Projects" onClick={() => handleTabClick("Projects")} />
-            <Tab bgColor="bg-amber-400" text="Contact" onClick={() => handleTabClick("Contact")} />
+            <Tab bgColor="bg-sky-500 hover:bg-sky-600 text-white" text="About" onClick={() => handleTabClick("About")} />
+            <Tab bgColor="bg-indigo-500 hover:bg-indigo-600 text-white" text="Skills" onClick={() => handleTabClick("Skills")} />
+            <Tab bgColor="bg-rose-500 hover:bg-rose-600 text-white" text="Projects" onClick={() => handleTabClick("Projects")} />
+            <Tab bgColor="bg-amber-500 hover:bg-amber-600 text-stone-900" text="Contact" onClick={() => handleTabClick("Contact")} />
           </ul>
         </nav>
 
         {/* Back of the folder */}
-        <div className="absolute inset-0 z-10 origin-bottom skew-x-3 w-full rounded-lg bg-orange-200 p-4 mt-1 shadow-lg"></div>
+        <div className="absolute inset-0 z-10 origin-bottom skew-x-3 w-full rounded-lg bg-teal-800 border border-teal-700/30 p-4 mt-1 shadow-lg"></div>
 
         {/* Document Inside of the folder */}
         <div
@@ -110,35 +119,42 @@ export default function Home() {
           {activeTab === "Contact" && <ContactSection />}
         </div>
         {/* Front of the folder */}
-        <div className="absolute inset-0 z-40 origin-bottom -skew-x-3 w-full rounded-lg bg-orange-200 p-4 shadow-lg">
-          <StickerLabel text="Barth's Stuff" containerClassName=" -rotate-9 translate-y-1/2" />
+        <div className="absolute inset-0 z-40 origin-bottom -skew-x-3 w-full rounded-lg bg-teal-900 border-2 border-teal-850 p-4 shadow-lg">
+          <StickerLabel text="Prakriti's Portfolio" containerClassName=" -rotate-9 translate-y-1/4 hover:scale-110 hover:-rotate-3 transition-all duration-300 cursor-default" />
 
           <ScotchedPhoto
-            image={{ src: "/photoBarth.jpg", width: 300, height: 300, alt: "Picture of the Webmaster" }}
-            containerClassName=" w-1/2 translate-y-1/3 translate-x-3/4 skew-x-3 rotate-12 z-20"
+            image={{ src: "/prakriti_workspace.png", width: 300, height: 300, alt: "Prakriti's Workspace" }}
+            containerClassName=" w-[45%] translate-y-[38%] translate-x-[78%] skew-x-3 rotate-12 z-20 hover:scale-105 transition-all duration-300"
           />
 
-          <Image
-            src="/label.png"
-            width="300"
-            height="150"
-            alt="Label of quality"
-            className="absolute w-1/2 -left-5 bottom-6 skew-x-3 -rotate-12"
-          />
+          {/* Certificate Badges (Straight & easily expandable) */}
+          <div className="absolute left-6 bottom-6 flex flex-wrap gap-3.5 max-w-[45%] z-50">
+            {CERTIFICATES.map((cert, index) => (
+              <Image
+                key={index}
+                src={cert.src}
+                width={65}
+                height={65}
+                alt={cert.alt}
+                title={cert.alt}
+                className="w-[65px] h-[65px] object-contain hover:scale-110 transition-transform duration-200 cursor-help"
+              />
+            ))}
+          </div>
         </div>
-        <p className="absolute -bottom-10 left-0 right-0 text-center text-stone-700 dark:text-white">
-          Barthélémy POUSSET {new Date().getFullYear()} -&nbsp;
+        <p className={`absolute -bottom-10 left-0 right-0 text-center text-slate-600 transition-opacity duration-500 ${activeTab ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+          Prakriti Mandal {new Date().getFullYear()} -&nbsp;
           <a
-            href="https://www.linkedin.com/in/barthelemypousset/"
-            className="text-blue-500 "
+            href="https://www.linkedin.com/in/prakriti-mandal-030239239/"
+            className="text-teal-700 hover:underline"
             target="_blank"
             rel="noopener noreferrer">
             LinkedIn
           </a>
           &nbsp;-&nbsp;
           <a
-            href="https://github.com/barthelemypousset/"
-            className="text-blue-500 "
+            href="https://github.com/prakrit55"
+            className="text-teal-700 hover:underline"
             target="_blank"
             rel="noopener noreferrer">
             GitHub
