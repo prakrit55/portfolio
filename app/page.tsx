@@ -7,6 +7,7 @@ import StickerLabel from "./components/StickerLabel";
 
 import AboutSection from "./components/sections/AboutSection";
 import SkillsSection from "./components/sections/SkillsSection";
+import ActivitySection from "./components/sections/ActivitySection";
 import ProjectsSection from "./components/sections/ProjectsSection";
 import ContactSection from "./components/sections/ContactSection";
 import TiltScreenModal from "./components/TiltScreenModal";
@@ -98,9 +99,10 @@ export default function Home() {
         className="absolute top-0 bottom-0 left-0 right-0 m-auto w-[80vw] h-[60vw] max-w-[106.67vh] max-h-[80vh] z-100">
         {/* Tabs over the folder */}
         <nav className="absolute w-2/3 h-1/6 right-0 z-20 -translate-y-2/3 lg:-translate-y-1/2">
-          <ul className="flex w-full h-full gap-x-1">
+          <ul className="flex w-full h-full gap-x-1 overflow-x-auto scrollbar-none flex-nowrap">
             <Tab bgColor="bg-sky-500 hover:bg-sky-600 text-white" text="About" onClick={() => handleTabClick("About")} />
             <Tab bgColor="bg-indigo-500 hover:bg-indigo-600 text-white" text="Skills" onClick={() => handleTabClick("Skills")} />
+            <Tab bgColor="bg-violet-500 hover:bg-violet-600 text-white" text="Activity" onClick={() => handleTabClick("Activity")} />
             <Tab bgColor="bg-rose-500 hover:bg-rose-600 text-white" text="Projects" onClick={() => handleTabClick("Projects")} />
             <Tab bgColor="bg-amber-500 hover:bg-amber-600 text-stone-900" text="Contact" onClick={() => handleTabClick("Contact")} />
           </ul>
@@ -115,6 +117,7 @@ export default function Home() {
           className={`absolute inset-x-0 bottom-0 top-6 z-20 w-full rounded-b-lg bg-lined-paper p-4 shadow-lg text-black overflow-y-auto ${animationClass}`}>
           {activeTab === "About" && <AboutSection />}
           {activeTab === "Skills" && <SkillsSection />}
+          {activeTab === "Activity" && <ActivitySection />}
           {activeTab === "Projects" && <ProjectsSection />}
           {activeTab === "Contact" && <ContactSection />}
         </div>

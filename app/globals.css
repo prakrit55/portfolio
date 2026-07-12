@@ -106,6 +106,15 @@ body {
   opacity: 0; /* Keep it hidden before animation starts */
 }
 
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 .animation-delay-100 {
   animation-delay: 100ms;
 }
