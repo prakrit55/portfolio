@@ -56,7 +56,7 @@ const LINKEDIN_POSTS: LinkedInPost[] = [
   {
     title: "Production-Grade GCP Cloud Infrastructure with Terraform",
     date: "2 weeks ago",
-    link: "https://www.linkedin.com/in/prakriti-mandal-030239239/",
+    link: "https://www.linkedin.com/posts/prakriti-mandal-030239239_terraform-gcp-cloudrun-share-7476341918550056960-ZkPb/",
     text: "Designed and provisioned a highly available GCP architecture using Terraform modules, featuring Cloud Run serverless services, Cloud SQL Postgres database instances, Secret Manager, Container Registry, and Cloud DNS behind an HTTPS Load Balancer.",
     type: "project",
     image: "/gcp_terraform.png"
@@ -64,11 +64,11 @@ const LINKEDIN_POSTS: LinkedInPost[] = [
   {
     title: "Shift-Left Security: Building a Modern DevSecOps Pipeline in GitHub Actions",
     date: "3 weeks ago",
-    link: "https://www.linkedin.com/in/prakriti-mandal-030239239/",
+    link: "https://www.linkedin.com/posts/prakriti-mandal-030239239_devsecops-githubactions-cloudsecurity-share-7474120358716043264-3S2b/",
     text: "Designed and implemented a comprehensive DevSecOps pipeline in GitHub Actions using Shift-Left security practices. The pipeline integrates automated code linting, SAST (Static Application Security Testing), SCA (Software Composition Analysis), Docker container vulnerability scanning, and automated deployment.",
     type: "project",
     image: "/devsecops_pipeline.png"
-  }
+  },
 ];
 
 const ActivitySection: React.FC = () => {
