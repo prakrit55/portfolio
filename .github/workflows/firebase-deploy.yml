@@ -35,3 +35,4 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_K8S_STAGING_252732_FA411 }}
           projectId: k8s-staging-252732-fa411
+          channelId: live
