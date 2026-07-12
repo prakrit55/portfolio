@@ -18,9 +18,9 @@ const CERTIFICATES = [
   {
     src: "/azure_administrator_badge.png",
     alt: "Microsoft Certified: Azure Administrator Associate",
+    link: "https://learn.microsoft.com/en-gb/users/prakritimandal-1385/credentials/9432e92eaf7242a2",
   },
   // Add future certifications here:
-  // { src: "/new_certification.png", alt: "New Certification Name" }
 ];
 
 export default function Home() {
@@ -133,15 +133,21 @@ export default function Home() {
           {/* Certificate Badges (Straight & easily expandable) */}
           <div className="absolute left-6 bottom-6 flex flex-wrap gap-3.5 max-w-[45%] z-50">
             {CERTIFICATES.map((cert, index) => (
-              <Image
+              <a
                 key={index}
-                src={cert.src}
-                width={65}
-                height={65}
-                alt={cert.alt}
-                title={cert.alt}
-                className="w-[65px] h-[65px] object-contain hover:scale-110 transition-transform duration-200 cursor-help"
-              />
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Verify: ${cert.alt}`}
+                className="hover:scale-110 transition-transform duration-200 block">
+                <Image
+                  src={cert.src}
+                  width={65}
+                  height={65}
+                  alt={cert.alt}
+                  className="w-[65px] h-[65px] object-contain cursor-pointer"
+                />
+              </a>
             ))}
           </div>
         </div>
