@@ -20,6 +20,11 @@ const CERTIFICATES = [
     alt: "Microsoft Certified: Azure Administrator Associate",
     link: "https://learn.microsoft.com/en-gb/users/prakritimandal-1385/credentials/9432e92eaf7242a2",
   },
+  {
+    src: "/professional-cloud-architect-certification.png",
+    alt: "Google Cloud Certified: Professional Cloud Architect",
+    link: "https://www.credly.com/earner/earned/badge/b9c427b4-8093-4bdc-90e5-930142324b1c",
+  },
   // Add future certifications here:
 ];
 

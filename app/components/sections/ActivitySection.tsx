@@ -46,6 +46,14 @@ const DEFAULT_STATIC_BLOGS: BlogPost[] = [
 
 const LINKEDIN_POSTS: LinkedInPost[] = [
   {
+    title: "Google Cloud Certified: Professional Cloud Architect",
+    date: "Recently",
+    link: "https://www.credly.com/earner/earned/badge/b9c427b4-8093-4bdc-90e5-930142324b1c",
+    text: "Thrilled to share that I have successfully achieved the Google Cloud Certified Professional Cloud Architect certification! Ready to leverage this to design, develop, and manage robust, secure, scalable, highly available, and dynamic Google Cloud solutions.",
+    type: "certification",
+    image: "/professional-cloud-architect-certification.png"
+  },
+  {
     title: "Automating Secret Rotation for Zero-Downtime ECS Deployments",
     date: "1 week ago",
     link: "https://www.linkedin.com/feed/update/urn:li:activity:7479217387527913472/",
