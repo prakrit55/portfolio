@@ -34,9 +34,9 @@ const AboutSection: React.FC = () => {
           I am a passionate <b>DevOps Engineer</b> with extensive experience deploying, automating, and securing multi-cloud microservices platforms across <b>AWS</b> and <b>GCP</b>. I specialize in scaling environments using <b>Terraform</b>, <b>AWS CDK</b>, and <b>ArgoCD</b> while maintaining strict least-privilege security architectures. <br />
           I have a proven track record of reducing monthly infrastructure spend by up to 15% and cutting deployment times by 50% by leveraging custom Python automation scripts and optimizing CI/CD workflows. I love learning new tools, building resilient systems, and streamlining development pipelines. <br />
           <br />
-          <span className="text-xl">-&gt; Download my CV as a PDF: &nbsp;</span>
+          <span className="text-xl">-&gt; Download: &nbsp;</span>
           <a
-            href="/docs/resumeprakriti.pdf"
+            href="/resume"
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-500 underline text-xl font-bold">
