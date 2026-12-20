@@ -14,19 +14,21 @@ import TiltScreenModal from "./components/TiltScreenModal";
 
 import { useState, useEffect, useRef } from "react";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 const CERTIFICATES = [
   {
-    src: "/azure_administrator_badge.png",
+    src: `${basePath}/azure_administrator_badge.png`,
     alt: "Microsoft Certified: Azure Administrator Associate",
     link: "https://learn.microsoft.com/en-gb/users/prakritimandal-1385/credentials/9432e92eaf7242a2",
   },
   {
-    src: "/professional-cloud-architect-certification.png",
+    src: `${basePath}/professional-cloud-architect-certification.png`,
     alt: "Google Cloud Certified: Professional Cloud Architect",
     link: "https://www.credly.com/earner/earned/badge/b9c427b4-8093-4bdc-90e5-930142324b1c",
   },
   {
-    src: "/kubernetes-cka-color.png",
+    src: `${basePath}/kubernetes-cka-color.png`,
     alt: "Certified Kubernetes Administrator (CKA)",
     link: "https://www.credly.com/badges/69fd2f7e-3c2e-46a9-a47f-d6b875f07774/linked_in_profile",
   },
@@ -136,7 +138,7 @@ export default function Home() {
           <StickerLabel text="Prakriti's Portfolio" containerClassName=" -rotate-9 translate-y-1/4 hover:scale-110 hover:-rotate-3 transition-all duration-300 cursor-default" />
 
           <ScotchedPhoto
-            image={{ src: "/prakriti_workspace.png", width: 300, height: 300, alt: "Prakriti's Workspace" }}
+            image={{ src: `${basePath}/prakriti_workspace.png`, width: 300, height: 300, alt: "Prakriti's Workspace" }}
             containerClassName=" w-[45%] translate-y-[38%] translate-x-[78%] skew-x-3 rotate-12 z-20 hover:scale-105 transition-all duration-300"
           />
 

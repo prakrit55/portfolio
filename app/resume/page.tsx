@@ -31,7 +31,7 @@ export default function ResumePage() {
           Back to Portfolio
         </Link>
         <a
-          href="/docs/resumeprakriti.pdf"
+          href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/docs/resumeprakriti.pdf`}
           download="Prakriti_Mandal_Resume.pdf"
           className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold shadow-sm transition-colors"
           style={{ fontFamily: "sans-serif" }}

@@ -16,7 +16,7 @@ const AboutSection: React.FC = () => {
         <div>
           <Image
             className="w-[120px] h-[120px] md:w-[150px] md:h-[150px] rounded-full border-4 border-emerald-500 shadow-md object-cover"
-            src="/prakriti_profile_male.png"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/prakriti_profile_male.png`}
             alt="Photo of Prakriti Mandal"
             width="150"
             height="150"
@@ -36,7 +36,7 @@ const AboutSection: React.FC = () => {
           <br />
           <span className="text-xl">-&gt; Download: &nbsp;</span>
           <a
-            href="/resume"
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/resume`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-500 underline text-xl font-bold">

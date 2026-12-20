@@ -244,7 +244,7 @@ const ActivitySection: React.FC = () => {
                 {post.image && (
                   <div className="mt-3 ml-9 rounded-lg overflow-hidden border border-stone-200/50 max-h-36 shadow-sm bg-white flex items-center justify-center">
                     <img
-                      src={post.image}
+                      src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}${post.image}`}
                       alt={post.title}
                       className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                       onError={(e) => {

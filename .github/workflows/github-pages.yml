@@ -29,6 +29,7 @@ jobs:
           cache: 'npm'
 
       - name: Setup GitHub Pages
+        id: pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -38,6 +39,8 @@ jobs:
 
       - name: Build Next.js static export
         run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Add .nojekyll file
         run: touch out/.nojekyll
