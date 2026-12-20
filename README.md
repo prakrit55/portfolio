@@ -232,3 +232,78 @@ This document consolidates and synthesizes the aggregated tools, technologies, c
 | **Data & APIs** | `requests`, `pyyaml`, `json`, `pandas` | Parsing Terraform states, converting security scanner logs, API integrations |
 | **Observability** | `prometheus_client`, `logging` | Instrumenting custom apps with metrics and structured JSON logs |
 """
+# AWS Competency Matrix: Senior SRE vs. Senior DevOps / Platform Engineer
+
+A practical guide and domain comparison for Senior Site Reliability Engineers (SRE) and Senior DevOps / Platform Engineers navigating Amazon Web Services (AWS).
+
+---
+
+## 1. Executive Summary: Core Philosophy & Focus
+
+While both roles operate at the intersection of systems architecture, software engineering, and infrastructure operations, their primary optimization targets differ:
+
+* **Senior Site Reliability Engineer (SRE):** Optimizes for **system availability, resilience, observability, and incident mitigation**. Focuses on the production lifecycle, failure domains, degradation boundaries, capacity limits, and RTO/RPO targets.
+* **Senior DevOps / Platform Engineer:** Optimizes for **developer velocity, self-service autonomy, delivery pipelines, and governance guardrails**. Focuses on building the "internal developer platform" (IDP), standardizing golden paths, automating deployments, and maintaining multi-account cloud foundations.
+
+---
+
+## 2. Comparative Matrix: Focus by AWS Service Domain
+
+| Domain | AWS Service / Tooling | Senior SRE Focus | Senior DevOps / Platform Engineer Focus |
+| :--- | :--- | :--- | :--- |
+| **Compute & Orchestration** | **Amazon EKS** | Node autoscaling (Karpenter), CNI IP limits, CoreDNS tuning, pod disruptions (PDBs), disaster recovery, failover. | Cluster lifecycle automation, GitOps integration (ArgoCD/Flux), multi-tenant namespace isolation, developer templates. |
+| | **Amazon ECS / Fargate** | Task networking performance, capacity providers, circuit-breaker rollbacks, container drain timeouts. | Task definition templating, deployment configurations, developer push-to-deploy workflows. |
+| | **AWS Lambda** | Cold start monitoring, concurrency limits, DLQs, provisioned concurrency, circuit breaking. | Serverless CI/CD, packaging pipelines, layer distribution, event-driven orchestration templates. |
+| **Observability & Telemetry** | **Amazon CloudWatch** | Metric math, custom SLI/SLO burn-rate alerting, Container Insights, composite alarms, anomaly detection. | Log retention rules, log forwarding pipelines, standardized dashboard provisioning via IaC, audit metric collection. |
+| | **AWS X-Ray / OpenSearch** | Distributed trace bottleneck analysis, latency profiling, microservice dependency health. | Telemetry agent injection sidecars, collector daemonsets (ADOT), cluster-wide logging infrastructure. |
+| | **Managed Prometheus & Grafana** | High-cardinality metric alerting, operational runbooks, real-time telemetry triage during SEV1/SEV2 incidents. | Managed service provisioning, RBAC/SSO integration for dashboards, centralized workspace standardization. |
+| **Delivery & Deployment** | **CodePipeline / CodeDeploy / CodeBuild** | Canary/blue-green traffic shift health gates, automated rollback metrics, deployment error budgeting. | Multi-stage pipeline architecture, runner autoscaling, artifact caching, container build optimization. |
+| | **Amazon ECR** | Pull-rate throttling resilience, cross-region replication lag, image availability during regional events. | Image vulnerability scanning automation (Inspector), immutable tagging policies, lifecycle cleanup rules. |
+| | **AWS CodeArtifact** | Upstream failure mitigation, private package dependency uptime. | Centralized repository management, package access controls, cross-account sharing via RAM. |
+| **Infrastructure as Code & Landing Zones** | **AWS CloudFormation / AWS CDK** | Evaluating IaC drift detection, blast radius of infrastructure updates, rollbacks on failed stack updates. | Reusable construct/module development, pipeline self-service integration, stack policy guardrails. |
+| | **Control Tower / Organizations** | Account-level isolation for blast radius containment, logging account aggregation. | Multi-account provisioning, Service Control Policies (SCPs), Account Factory automation, organizational units (OUs). |
+| | **AWS Service Catalog** | Auditing self-service service boundaries for resilience violations. | Curating golden path templates for product teams, self-service infrastructure governance. |
+| **Networking & Traffic Control** | **VPC & Transit Gateway** | MTU sizing, route table limits, NAT Gateway egress exhaustion, cross-AZ traffic latency analysis. | Hub-and-spoke network topology, IP address management (IPAM), subnet tier architecture, VPC sharing via RAM. |
+| | **Route 53 & CloudFront** | Multi-region failover, latency/weighted routing, health check configs, origin shield resilience. | Edge routing rules, DNS record automation via external-dns, SSL/TLS certificate automation via ACM. |
+| | **Elastic Load Balancing (ALB/NLB)** | Target deregistration delays, connection draining, surge handling, cross-zone balancing bottlenecks. | Ingress controller integration, mTLS configuration, path-based routing rule modularization. |
+| **Storage & Databases** | **Amazon RDS & Aurora** | Aurora Global Database replication lag, failover testing, RDS Proxy connection pooling, point-in-time recovery (PITR). | Automated database provisioning modules, parameter group standardization, maintenance window orchestration. |
+| | **Amazon ElastiCache** | Cluster eviction rates, failover drill validation, memory saturation thresholds. | Provisioning self-healing Redis/Valkey clusters, client connection policy standardization. |
+| | **Amazon S3** | S3 prefix request rate limits, cross-region replication health, object lock policies. | Bucket lifecycle rules, intelligent tiering cost policies, cross-account access and bucket policies. |
+| **Security, Secrets & Identity** | **IAM & IAM Identity Center** | Break-glass emergency access policies, audit trails during investigations. | Least-privilege permission boundaries, SSO/IdP federation, dynamic role assumption workflows. |
+| | **Secrets Manager & SSM Parameter Store** | Runtime availability during credential retrieval, cache-aside strategies for secrets. | Automated credential rotation lambdas, parameter hierarchy architecture, developer access patterns. |
+| | **AWS KMS** | Throughput limit monitoring (cryptographic operations/sec), key policy auditability. | Multi-region CMK management, envelope encryption standardization across platform pipelines. |
+| **Resilience & Governance** | **AWS Fault Injection Service (FIS)** | Designing and running game days, chaos engineering, failure mode analysis. | Embedding resilience checks into pre-production automated testing stages. |
+| | **AWS Systems Manager (SSM)** | Session Manager for bastionless incident debugging, Incident Manager runbooks, fleet-wide patching. | Run Command automation for configuration drift remediation, state manager compliance. |
+| | **Cost Explorer / AWS Budgets / CUR** | Tracking resource cost spikes associated with scaling anomalies or incident remediations. | FinOps governance, chargeback/showback tag enforcement, reserved instance / Savings Plans planning. |
+
+---
+
+## 3. Detailed Architectural Responsibilities
+
+### Compute & Runtime Platforms
+* **EKS & Kubernetes Operations:**
+  * **DevOps / Platform:** Builds the platform foundation using EKS Blueprints or Terraform/CDK. Configures automated worker-node patching, cluster version upgrade pipelines, admission controllers (e.g., Kyverno, OPA Gatekeeper), and GitOps tooling (ArgoCD/Flux).
+  * **SRE:** Manages operational readiness. Tunes pod anti-affinity and Pod Disruption Budgets (PDBs) to withstand Availability Zone outages. Configures Karpenter consolidation policies against cluster capacity strain. Establishes cluster recovery procedures from etcd/velero snapshots.
+
+### Traffic Flow & Edge Routing
+* **Route 53, ALB/NLB, CloudFront:**
+  * **DevOps / Platform:** Automates DNS records provisioning through internal modules or Kubernetes `external-dns`. Standardizes AWS Certificate Manager (ACM) wildcard issuance and automated renewal.
+  * **SRE:** Implements active-passive and active-active failover topologies. Tunes ALB connection timeouts and deregistration delays to eliminate 502/504 errors during rolling deployments. Manages CloudFront Origin Shield configurations to shield backend databases from traffic surges.
+
+### Storage & State Reliability
+* **RDS / Aurora & ElastiCache:**
+  * **DevOps / Platform:** Produces reusable IaC blueprints for databases. Configures automated backup schedules, parameter groups, and security group rules linking databases to application subnets.
+  * **SRE:** Focuses on failure scenarios: Aurora multi-master conflicts, replica lag under write heavy loads, failover time verification, and connection storm mitigation using RDS Proxy. Validates RTO (Recovery Time Objective) and RPO (Recovery Point Objective) via simulated DR drills.
+
+### Observability & Incident Response
+* **CloudWatch, Managed Prometheus (AMP), Managed Grafana (AMG), OpenSearch:**
+  * **DevOps / Platform:** Deploys telemetry collectors (AWS Distro for OpenTelemetry - ADOT) cluster-wide. Standardizes log shipping pipelines from containers to central storage, ensuring indexing rules and retention policies prevent storage bill inflation.
+  * **SRE:** Owns the Service Level Indicators (SLIs) and Service Level Objectives (SLOs). Creates burn-rate alerting based on error budgets. Develops centralized dashboards for incident commander workflows and maintains operational runbooks.
+
+---
+
+## 4. Key Cross-Functional Overlaps
+
+1. **Shared Ownership of Deployments:** DevOps designs the canary or blue-green pipeline; SRE defines the telemetry gates and rollback thresholds.
+2. **Infrastructure as Code (IaC):** DevOps writes modular, reusable code for development squads; SRE reviews IaC for blast-radius isolation, failure mitigation, and disaster-recovery capabilities.
+3. **Capacity & Cost Optimization (FinOps):** DevOps implements tagging policies and cost allocation views; SRE analyzes rightsizing to ensure capacity reductions do not compromise reliability under traffic spikes.
