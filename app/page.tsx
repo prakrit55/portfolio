@@ -25,6 +25,11 @@ const CERTIFICATES = [
     alt: "Google Cloud Certified: Professional Cloud Architect",
     link: "https://www.credly.com/earner/earned/badge/b9c427b4-8093-4bdc-90e5-930142324b1c",
   },
+  {
+    src: "/kubernetes-cka-color.png",
+    alt: "Certified Kubernetes Administrator (CKA)",
+    link: "https://www.credly.com/badges/69fd2f7e-3c2e-46a9-a47f-d6b875f07774/linked_in_profile",
+  },
   // Add future certifications here:
 ];
 

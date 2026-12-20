@@ -46,6 +46,14 @@ const DEFAULT_STATIC_BLOGS: BlogPost[] = [
 
 const LINKEDIN_POSTS: LinkedInPost[] = [
   {
+    title: "Certified Kubernetes Administrator (CKA)",
+    date: "November 2026",
+    link: "https://www.credly.com/badges/69fd2f7e-3c2e-46a9-a47f-d6b875f07774/linked_in_profile",
+    text: "Excited to share that I have earned the Certified Kubernetes Administrator (CKA) certification from the Cloud Native Computing Foundation (CNCF)! Issued November 3, 2026 (valid through November 2, 2028).",
+    type: "certification",
+    image: "/kubernetes-cka-color.png"
+  },
+  {
     title: "Google Cloud Certified: Professional Cloud Architect",
     date: "Recently",
     link: "https://www.credly.com/earner/earned/badge/b9c427b4-8093-4bdc-90e5-930142324b1c",

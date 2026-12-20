@@ -76,6 +76,7 @@ const SkillsSection: React.FC = () => {
               iconTitle="Verified Badges"
               iconColor="bg-orange-500">
               <ul className="list-disc list-inside pl-2 space-y-1 text-stone-600 font-bold">
+                <li>Certified Kubernetes Administrator (CKA)</li>
                 <li>Google Cloud Certified: Professional Cloud Architect</li>
                 <li>Microsoft Certified: Azure Administrator Associate</li>
                 <li>Fundamentals for Kyverno</li>

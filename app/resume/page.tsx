@@ -208,7 +208,7 @@ export default function ResumePage() {
           </h2>
           <div className="text-[13px] leading-[1.4] text-stone-900">
             <p>
-              Google Certified: Professional Cloud Architect | Microsoft Certified: Azure Administrator Associate | Fundamentals for Kyverno
+              Certified Kubernetes Administrator (CKA) | Google Certified: Professional Cloud Architect | Microsoft Certified: Azure Administrator Associate | Fundamentals for Kyverno
             </p>
           </div>
         </section>
